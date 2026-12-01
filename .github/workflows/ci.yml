@@ -1,0 +1,14 @@
+name: 测试
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 编译
+        run: swift build
+      - name: 跑单元测试
+        run: swift test

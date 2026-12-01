@@ -1,0 +1,7 @@
+.build/
+dist/
+.DS_Store
+*.xcodeproj
+.swiftpm/
+状态.md
+design/方向对比.html
