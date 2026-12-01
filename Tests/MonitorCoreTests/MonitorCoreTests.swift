@@ -130,8 +130,8 @@ final class MonitorCoreTests: XCTestCase {
         XCTAssertEqual(Fmt.duration(3 * 3600 + 5 * 60), "3 小时 5 分")
         XCTAssertEqual(Fmt.duration(39 * 86400 + 10 * 3600), "39 天 10 小时")
         XCTAssertEqual(Fmt.frequency(2190), "2.19 GHz")
-        // 先算成一个带类型的数再传进去：GitHub 上较旧的编译器对一长串算式会报“无法在合理时间内推断类型”。
-        let seconds: Double = 39 * 86400 + 10 * 3600 + 23 * 60 + 11
+        // 先算成一个带类型的数再传进去：GitHub 上较旧的编译器对一长串算式会报“无法在合理时间内推断类型”，所以直接写算好的数。
+        let seconds: Double = 3_406_991   // 39 天 10 小时 23 分 11 秒 = 39×86400 + 10×3600 + 23×60 + 11
         XCTAssertEqual(Fmt.clock(seconds), "39:10:23:11")
     }
 
